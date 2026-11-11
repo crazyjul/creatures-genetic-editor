@@ -1,0 +1,7 @@
+<div class="skin-figure">
+    <svg viewBox="-45 -60 150 165" role="img" aria-label="Creature in this pose">
+        <image v-for="layer in skin.layers" :key="layer.part" :href="layer.url"
+            :x="layer.x" :y="layer.y" :width="layer.width" :height="layer.height"></image>
+    </svg>
+    <div class="skin-loading" v-if="!skin.ready">Loading art...</div>
+</div>

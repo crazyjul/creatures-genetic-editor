@@ -18,12 +18,20 @@ class GaitPanel extends VComponent<NoneT, Props> {
     override public function Components() {
         return [
             "gene-header" => new components.GeneHeader(),
-            "pose-figure" => new components.PoseFigure()
+            "pose-figure" => new components.PoseFigure(),
+            "skin-figure" => new components.SkinFigure(),
+            "skin-controls" => new components.SkinControls()
         ];
     }
 
     override public function Template() {
         return Webpack.require('./GaitPanel.html');
+    }
+
+    var hasArt(get, never):Bool;
+
+    function get_hasArt() : Bool {
+        return art.CreatureArt.hasArt;
     }
 
     function poseString(number : Int) : String {

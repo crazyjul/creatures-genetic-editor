@@ -1,0 +1,38 @@
+<div class="skin-controls">
+    <div class="skin-load" v-if="!hasArt">
+        <label class="btn small skin-file">
+            Show with the game's art
+            <input type="file" webkitdirectory multiple @change="onFiles">
+        </label>
+        <span class="muted">Pick your Creatures 3 folder (or its <code>Images</code> and <code>Body Data</code> folders). The files are read in your browser and never uploaded.</span>
+    </div>
+    <div class="skin-options" v-else>
+        <label>Genus
+            <select class="native-select" :value="settings.genus" @change="choose('genus', $event.target.value)">
+                <option v-for="o in genera" :key="o.value" :value="o.value">{{o.label}}</option>
+            </select>
+        </label>
+        <label>Sex
+            <select class="native-select" :value="settings.sex" @change="choose('sex', $event.target.value)">
+                <option v-for="o in sexes" :key="o.value" :value="o.value">{{o.label}}</option>
+            </select>
+        </label>
+        <label>Age
+            <select class="native-select" :value="settings.age" @change="choose('age', $event.target.value)">
+                <option v-for="o in ages" :key="o.value" :value="o.value">{{o.label}}</option>
+            </select>
+        </label>
+        <label>Facing
+            <select class="native-select" :value="settings.direction" @change="choose('direction', $event.target.value)">
+                <option v-for="o in directions" :key="o.value" :value="o.value">{{o.label}}</option>
+            </select>
+        </label>
+        <label>Expression
+            <select class="native-select" :value="settings.expression" @change="choose('expression', $event.target.value)">
+                <option v-for="o in expressions" :key="o.value" :value="o.value">{{o.label}}</option>
+            </select>
+        </label>
+        <label class="skin-check"><input type="checkbox" :checked="settings.eyesClosed" @change="setEyesClosed($event.target.checked)"> Eyes closed</label>
+        <span class="muted">{{settings.fileCount}} body part files</span>
+    </div>
+</div>

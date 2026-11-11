@@ -5,7 +5,10 @@
         <div class="field"><span class="label">Direction</span><span class="value token">{{direction}}</span></div>
     </div>
 
-    <div class="pose-layout">
+    <skin-controls></skin-controls>
+
+    <div class="pose-layout" :class="{skinned : hasArt}">
+        <skin-figure v-if="hasArt" :pose="value.poseString" :selected="selectedPart"></skin-figure>
         <pose-figure :code="value.poseString" :selected="selectedPart" :interactive="true" :pick="pickPart"></pose-figure>
 
         <div class="pose-editing">

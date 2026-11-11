@@ -36,7 +36,9 @@ class PosePanel extends VComponent<Data, Props> {
     override public function Components() {
         return [
             "gene-header" => new components.GeneHeader(),
-            "pose-figure" => new components.PoseFigure()
+            "pose-figure" => new components.PoseFigure(),
+            "skin-figure" => new components.SkinFigure(),
+            "skin-controls" => new components.SkinControls()
         ];
     }
 
@@ -48,6 +50,12 @@ class PosePanel extends VComponent<Data, Props> {
 
     function get_codes() : Array<CodeChoice> {
         return Codes;
+    }
+
+    var hasArt(get, never):Bool;
+
+    function get_hasArt() : Bool {
+        return art.CreatureArt.hasArt;
     }
 
     var direction(get, never):String;

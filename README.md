@@ -22,6 +22,11 @@ Open a genome (`.gen`) and, optionally, its genome notes (`.gno`), which give th
   or all of them; modified genes are marked in the list. Ctrl+S saves.
 - **Pose and gait editor**: click a body part on the pose figure and pick its code (a digit, `?`, `!` or `X`); give each
   of a gait's eight slots a pose from a list, with a picture of the pose.
+- **Creature skins**: poses and gaits can be drawn with the game's own art. The art is not part of this project (it
+  is the game's): press "Show with the game's art" and pick your Creatures 3 folder (or its `Images` and `Body Data`
+  folders). The body part files (`.c16` sprites and `.att` attachment tables) are read in the browser, on demand,
+  and never uploaded. Choose the genus, sex, age, facing and expression; the variant of each part comes from the
+  genome's appearance genes. The picture is lost when the page is reloaded.
 - Light and dark themes, and a layout for phones.
 
 ## Prerequisites

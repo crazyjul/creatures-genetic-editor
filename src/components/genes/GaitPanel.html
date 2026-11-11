@@ -2,11 +2,13 @@
     <div class="fields">
         <div class="field"><span class="label">Gait number</span><span class="value">{{value.gait}}</span></div>
     </div>
+    <skin-controls></skin-controls>
     <div class="label-row">Pose sequence</div>
     <div class="gait-slots">
         <div class="gait-slot" v-for="(pose, i) in value.poses" :key="i" :class="{unused : pose == 0}">
             <small>{{i + 1}}</small>
-            <pose-figure v-if="pose != 0 && poseString(pose) != ''" :code="poseString(pose)" :selected="-1"
+            <skin-figure v-if="hasArt && pose != 0 && poseString(pose) != ''" :pose="poseString(pose)" :selected="-1"></skin-figure>
+            <pose-figure v-else-if="pose != 0 && poseString(pose) != ''" :code="poseString(pose)" :selected="-1"
                 :interactive="false" :pick="noPick"></pose-figure>
             <div class="gait-empty" v-else>{{pose == 0 ? '-' : '?'}}</div>
             <select class="native-select" :value="pose" :aria-label="'Pose ' + (i + 1)"

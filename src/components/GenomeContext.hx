@@ -1,6 +1,7 @@
 package components;
 
 import creatures.Genome;
+import creatures.gene.AppearanceGene;
 import creatures.gene.Gene;
 import creatures.gene.LobeGene;
 import creatures.gene.PoseGene;
@@ -14,6 +15,7 @@ class GenomeContext {
     static var lobes = new Map<Int, String>();
     static var poses = new Map<Int, String>();
     static var poseStrings = new Map<Int, String>();
+    static var variants = new Map<String, Int>();
     static var current : Genome;
     /** Counts the updates. It is reactive, so a template that reads poses refreshes when a pose is edited. */
     static var _state : { var version : Int; };
@@ -65,6 +67,7 @@ class GenomeContext {
         lobes = new Map<Int, String>();
         poses = new Map<Int, String>();
         poseStrings = new Map<Int, String>();
+        variants = new Map<String, Int>();
         state.version++;
 
         if(genome == null) {
@@ -80,6 +83,18 @@ class GenomeContext {
                 // 255 means the lobe has no tissue, so nothing can refer to it.
                 if(lobe.tissueId != 255 && !lobes.exists(lobe.tissueId)) {
                     lobes[lobe.tissueId] = description != "" ? lobe.token + " - " + description : lobe.token;
+                }
+            } else if(Std.isOfType(gene, AppearanceGene)) {
+                var appearance : AppearanceGene = cast gene;
+                var key = appearance.bodyRegion + ":" + appearance.genusVariant;
+
+                if(!variants.exists(key)) {
+                    variants[key] = appearance.bodyVariant;
+                }
+
+                // The first gene of the region also answers for the genera that have no gene of their own.
+                if(!variants.exists(Std.string(appearance.bodyRegion))) {
+                    variants[Std.string(appearance.bodyRegion)] = appearance.bodyVariant;
                 }
             } else if(Std.isOfType(gene, PoseGene)) {
                 var pose : PoseGene = cast gene;
@@ -129,5 +144,20 @@ class GenomeContext {
         numbers.sort(function(a, b) return a - b);
 
         return numbers;
+    }
+
+    /**
+     * The variant (0 is "a") of a region of the body (0 head, 1 body, 2 legs, 3 arms, 4 tail) that the genome gives
+     * to a genus, or the first one it gives to the region, or 0.
+     */
+    public static function appearanceVariant(region : Int, genus : Int) : Int {
+        var version = state.version;
+        var variant = variants[region + ":" + genus];
+
+        if(variant == null) {
+            variant = variants[Std.string(region)];
+        }
+
+        return variant != null ? variant : 0;
     }
 }
