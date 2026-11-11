@@ -1,73 +1,53 @@
 package components.genes;
 
-import haxevx.vuex.core.NoneT;
 import haxevx.vuex.core.VComponent;
 
 import creatures.gene.PoseGene;
 
-typedef FigurePart = {
-    var name : String;
-    var x : Float;
-    var y : Float;
-    var width : Float;
-    var height : Float;
-    var code : String;
-    /** "set" for a digit, "keep" for '?' and "none" for 'X'. */
-    var state : String;
+typedef Data = {
+    /** Index in the pose string of the body part being edited, -1 for none. */
+    var selectedPart : Int;
 }
 
-class PosePanel extends VComponent<NoneT, Props> {
-    /** Where each body part sits on the figure: x, y, width, height. */
-    static var Layout : Map<String, Array<Float>> = [
-        "Head" => [62, 8, 36, 34],
-        "Body" => [60, 46, 40, 62],
-        "Left humerus" => [40, 48, 16, 30],
-        "Left radius" => [40, 80, 16, 28],
-        "Right humerus" => [104, 48, 16, 30],
-        "Right radius" => [104, 80, 16, 28],
-        "Left thigh" => [60, 112, 18, 32],
-        "Left shin" => [60, 146, 18, 30],
-        "Left foot" => [52, 178, 28, 11],
-        "Right thigh" => [82, 112, 18, 32],
-        "Right shin" => [82, 146, 18, 30],
-        "Right foot" => [80, 178, 28, 11],
-        "Tail root" => [102, 104, 26, 10],
-        "Tail tip" => [130, 104, 26, 10]
+typedef CodeChoice = {
+    var code : String;
+    var hint : String;
+}
+
+class PosePanel extends VComponent<Data, Props> {
+    static var Codes : Array<CodeChoice> = [
+        { code : "0", hint : "Pose 0" }, { code : "1", hint : "Pose 1" }, { code : "2", hint : "Pose 2" },
+        { code : "3", hint : "Pose 3" }, { code : "4", hint : "Pose 4" }, { code : "5", hint : "Pose 5" },
+        { code : "6", hint : "Pose 6" }, { code : "7", hint : "Pose 7" }, { code : "8", hint : "Pose 8" },
+        { code : "9", hint : "Pose 9" },
+        { code : "?", hint : "Leave this part unchanged" },
+        { code : "!", hint : "No pose (same as X)" },
+        { code : "X", hint : "No pose" }
     ];
 
     public function new() {
         super();
     }
 
+    override public function Data() : Data {
+        return { selectedPart : 2 };
+    }
+
     override public function Components() {
-        return [ "gene-header" => new components.GeneHeader() ];
+        return [
+            "gene-header" => new components.GeneHeader(),
+            "pose-figure" => new components.PoseFigure()
+        ];
     }
 
     override public function Template() {
         return Webpack.require('./PosePanel.html');
     }
 
-    var figure(get, never):Array<FigurePart>;
+    var codes(get, never):Array<CodeChoice>;
 
-    function get_figure() : Array<FigurePart> {
-        var result = [];
-
-        for(part in value.parts) {
-            var box = Layout[part.name];
-
-            if(box == null) {
-                continue;
-            }
-
-            result.push({
-                name : part.name,
-                x : box[0], y : box[1], width : box[2], height : box[3],
-                code : part.code,
-                state : part.code == "?" ? "keep" : (part.code == "X" ? "none" : "set")
-            });
-        }
-
-        return result;
+    function get_codes() : Array<CodeChoice> {
+        return Codes;
     }
 
     var direction(get, never):String;
@@ -75,6 +55,35 @@ class PosePanel extends VComponent<NoneT, Props> {
     /** The first character of the pose string: which way the creature faces. */
     function get_direction() : String {
         return value.parts[0].code;
+    }
+
+    var selectedName(get, never):String;
+
+    function get_selectedName() : String {
+        return PoseGene.partName(selectedPart);
+    }
+
+    var selectedCode(get, never):String;
+
+    function get_selectedCode() : String {
+        return selectedPart >= 0 ? value.parts[selectedPart].code : "";
+    }
+
+    function pickPart(index : Int) : Void {
+        selectedPart = index;
+    }
+
+    function setCode(code : String) : Void {
+        if(selectedPart < 0) {
+            return;
+        }
+
+        var part = selectedPart;
+        var pose = value;
+
+        GenomeContext.edit(pose, function() {
+            pose.setPart(part, code);
+        }, pose.type + "." + pose.subtype + "." + pose.id + ":part" + part);
     }
 }
 

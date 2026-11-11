@@ -774,3 +774,112 @@
     min-height: 32px;
     row-gap: .2rem;
 }
+
+/* ---------- pose and gait editing ---------- */
+
+.pose-editing {
+    min-width: 0;
+}
+
+button.pose-part {
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+button.pose-part:hover {
+    border-color: var(--accent);
+}
+
+button.pose-part.selected {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.pose-figure.interactive .part {
+    cursor: pointer;
+}
+
+.pose-figure .part.selected rect {
+    stroke: var(--text);
+    stroke-width: 2.5;
+    stroke-dasharray: none;
+}
+
+.pose-picker {
+    margin-top: 1rem;
+}
+
+.code-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+}
+
+.code-btn {
+    min-width: 2.2rem;
+    height: 2.2rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.code-btn:hover {
+    border-color: var(--accent);
+}
+
+.code-btn.active {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #fff;
+}
+
+.gait-slots {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: .6rem;
+}
+
+.gait-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .35rem;
+    padding: .5rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface-alt);
+    min-width: 0;
+}
+
+.gait-slot small {
+    color: var(--text-muted);
+    font-size: .7rem;
+}
+
+.gait-slot .pose-figure {
+    max-width: 80px;
+    height: 98px;
+}
+
+.gait-slot .native-select {
+    font-size: .78rem;
+}
+
+.gait-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 98px;
+    color: var(--text-muted);
+    font-size: 1.4rem;
+}
+
+.gait-slot.unused {
+    opacity: .75;
+}

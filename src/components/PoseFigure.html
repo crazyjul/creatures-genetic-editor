@@ -1,0 +1,9 @@
+<svg class="pose-figure" :class="{interactive : interactive}" viewBox="0 0 160 196" role="img" aria-label="Pose of each body part">
+    <g v-for="part in figure" :key="part.index" class="part" :class="[part.state, {selected : part.selected}]"
+        @click="click(part)">
+        <title>{{part.name}}: {{part.code}}</title>
+        <rect :x="part.x" :y="part.y" :width="part.width" :height="part.height" rx="5" />
+        <text :x="part.x + part.width / 2" :y="part.y + part.height / 2"
+            text-anchor="middle" dominant-baseline="central">{{part.code}}</text>
+    </g>
+</svg>

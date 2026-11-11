@@ -13,7 +13,21 @@ import creatures.gene.notes.GenomeNotes;
 class GenomeContext {
     static var lobes = new Map<Int, String>();
     static var poses = new Map<Int, String>();
+    static var poseStrings = new Map<Int, String>();
     static var current : Genome;
+    /** Counts the updates. It is reactive, so a template that reads poses refreshes when a pose is edited. */
+    static var _state : { var version : Int; };
+
+    /** Created on first use: Vue is only a global once the app has started. */
+    static var state(get, never) : { var version : Int; };
+
+    static function get_state() : { var version : Int; } {
+        if(_state == null) {
+            _state = js.Syntax.code("Vue.observable({ version: 0 })");
+        }
+
+        return _state;
+    }
 
     /**
      * Set by the app. A panel that wants to change a gene calls edit() with the change instead of making it
@@ -50,6 +64,8 @@ class GenomeContext {
         current = genome;
         lobes = new Map<Int, String>();
         poses = new Map<Int, String>();
+        poseStrings = new Map<Int, String>();
+        state.version++;
 
         if(genome == null) {
             return;
@@ -70,6 +86,7 @@ class GenomeContext {
 
                 if(!poses.exists(pose.poseNumber)) {
                     poses[pose.poseNumber] = cleanPoseDescription(description);
+                    poseStrings[pose.poseNumber] = pose.poseString;
                 }
             }
         }
@@ -91,8 +108,26 @@ class GenomeContext {
 
     /** The name of a pose, or an empty string when unknown. */
     public static function poseLabel(number : Int) : String {
+        var version = state.version;
         var label = poses[number];
 
         return label != null ? label : "";
+    }
+
+    /** The pose string of a pose, or an empty string when no gene defines it. */
+    public static function poseString(number : Int) : String {
+        var version = state.version;
+        var text = poseStrings[number];
+
+        return text != null ? text : "";
+    }
+
+    /** The numbers of the poses the genome defines, in order. */
+    public static function poseNumbers() : Array<Int> {
+        var version = state.version;
+        var numbers = [for(number in poses.keys()) number];
+        numbers.sort(function(a, b) return a - b);
+
+        return numbers;
     }
 }

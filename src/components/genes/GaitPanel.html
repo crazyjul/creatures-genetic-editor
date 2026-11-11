@@ -3,11 +3,16 @@
         <div class="field"><span class="label">Gait number</span><span class="value">{{value.gait}}</span></div>
     </div>
     <div class="label-row">Pose sequence</div>
-    <div class="pose-chips">
-        <span class="pose-chip" v-for="(pose, i) in value.poses" :key="i" :class="{unused : pose == 0}"
-            :title="poseLabel(pose)">
-            <small>{{i + 1}}</small>{{pose == 0 ? '-' : pose}}
-            <small class="pose-name" v-if="pose != 0 && poseLabel(pose)">{{poseLabel(pose)}}</small>
-        </span>
+    <div class="gait-slots">
+        <div class="gait-slot" v-for="(pose, i) in value.poses" :key="i" :class="{unused : pose == 0}">
+            <small>{{i + 1}}</small>
+            <pose-figure v-if="pose != 0 && poseString(pose) != ''" :code="poseString(pose)" :selected="-1"
+                :interactive="false" :pick="noPick"></pose-figure>
+            <div class="gait-empty" v-else>{{pose == 0 ? '-' : '?'}}</div>
+            <select class="native-select" :value="pose" :aria-label="'Pose ' + (i + 1)"
+                @change="setPose(i, $event.target.value)">
+                <option v-for="o in options(pose)" :key="o.number" :value="o.number" :selected="o.number == pose">{{o.label}}</option>
+            </select>
+        </div>
     </div>
 </gene-header>

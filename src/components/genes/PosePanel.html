@@ -6,21 +6,27 @@
     </div>
 
     <div class="pose-layout">
-        <svg class="pose-figure" viewBox="0 0 160 196" role="img" aria-label="Pose of each body part">
-            <g v-for="part in figure" :key="part.name" class="part" :class="part.state">
-                <title>{{part.name}}: {{part.code}}</title>
-                <rect :x="part.x" :y="part.y" :width="part.width" :height="part.height" rx="5" />
-                <text :x="part.x + part.width / 2" :y="part.y + part.height / 2"
-                    text-anchor="middle" dominant-baseline="central">{{part.code}}</text>
-            </g>
-        </svg>
+        <pose-figure :code="value.poseString" :selected="selectedPart" :interactive="true" :pick="pickPart"></pose-figure>
 
-        <div class="pose-parts">
-            <div class="pose-part" v-for="(part, i) in value.parts" :key="i" v-if="part.name != 'Spare' && part.name != 'Direction'"
-                :class="{unset : part.code == '?' || part.code == 'X'}">
-                <span class="part-name">{{part.name}}</span>
-                <span class="part-code">{{part.code}}</span>
+        <div class="pose-editing">
+            <div class="pose-parts">
+                <button type="button" class="pose-part" v-for="(part, i) in value.parts" :key="i"
+                    v-if="part.name != 'Spare'"
+                    :class="{unset : part.code == '?' || part.code == 'X' || part.code == '!', selected : i == selectedPart}"
+                    @click="pickPart(i)">
+                    <span class="part-name">{{part.name}}</span>
+                    <span class="part-code">{{part.code}}</span>
+                </button>
             </div>
+
+            <div class="pose-picker" v-if="selectedPart >= 0">
+                <div class="label-row">{{selectedName}}: <strong>{{selectedCode}}</strong></div>
+                <div class="code-buttons">
+                    <button type="button" class="code-btn" v-for="c in codes" :key="c.code" :title="c.hint"
+                        :class="{active : c.code == selectedCode}" @click="setCode(c.code)">{{c.code}}</button>
+                </div>
+            </div>
+            <p class="muted" v-else>Click a body part to change it.</p>
         </div>
     </div>
     <p class="notice">A digit selects the pose of that body part, <code>?</code> leaves it unchanged and <code>X</code> means none.</p>

@@ -20,6 +20,8 @@ Open a genome (`.gen`) and, optionally, its genome notes (`.gno`), which give th
 - **Editing**: change the age, sex, mutability and flags of a gene, every one of its values (a form built from the
   gene's fields, and a raw bytes grid), then **save** the genome. Undo and redo (Ctrl+Z, Ctrl+Y), revert one gene
   or all of them; modified genes are marked in the list. Ctrl+S saves.
+- **Pose and gait editor**: click a body part on the pose figure and pick its code (a digit, `?`, `!` or `X`); give each
+  of a gait's eight slots a pose from a list, with a picture of the pose.
 - Light and dark themes, and a layout for phones.
 
 ## Prerequisites
