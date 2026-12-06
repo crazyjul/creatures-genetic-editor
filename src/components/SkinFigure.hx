@@ -1,12 +1,12 @@
 package components;
 
-import haxevx.vuex.core.NoneT;
-import haxevx.vuex.core.VComponent;
+import haxevx3.NoneT;
+import haxevx3.Component;
 
 import art.CreatureArt;
 
 /** A pose drawn with the game's own art. Shows nothing when no art is loaded. */
-class SkinFigure extends VComponent<NoneT, Props> {
+class SkinFigure extends Component<NoneT, Props> {
     public function new() {
         super();
     }

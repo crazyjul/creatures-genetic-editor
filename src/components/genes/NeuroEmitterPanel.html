@@ -1,4 +1,4 @@
-<gene-header v-model="value" name="Neuro emitter" :notes="notes">
+<gene-header :value="value" name="Neuro emitter" :notes="notes">
     <div class="instinct-inputs">
         <div class="instinct-input" v-for="(input, i) in value.inputs" :key="i" :class="{unused : input.lobeTissueId == -1}">
             <span class="label">Neuron {{i + 1}}</span>
@@ -8,14 +8,16 @@
     </div>
 
     <div class="fields">
-        <div class="field"><span class="label">Tick rate</span><span class="value">{{value.bioTickRate | num}}</span></div>
+        <div class="field"><span class="label">Tick rate</span><span class="value">{{num(value.bioTickRate)}}</span></div>
     </div>
 
     <div class="emissions">
-        <div class="emission" v-for="(emission, i) in value.emissions" :key="i" v-if="emission.chemical != 0">
-            <span class="label">{{emission.chemical | chem}}</span>
-            <div class="bar"><div class="bar-fill" :style="{width : emission.amount * 100 + '%'}"></div></div>
-            <span class="value">{{emission.amount | num}}</span>
-        </div>
+        <template v-for="(emission, i) in value.emissions" :key="i">
+            <div class="emission" v-if="emission.chemical != 0">
+                <span class="label">{{chem(emission.chemical)}}</span>
+                <div class="bar"><div class="bar-fill" :style="{width : emission.amount * 100 + '%'}"></div></div>
+                <span class="value">{{num(emission.amount)}}</span>
+            </div>
+        </template>
     </div>
 </gene-header>

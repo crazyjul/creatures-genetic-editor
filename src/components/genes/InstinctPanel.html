@@ -1,4 +1,4 @@
-<gene-header v-model="value" name="Instinct" :notes="notes">
+<gene-header :value="value" name="Instinct" :notes="notes">
     <div class="instinct-inputs">
         <div class="instinct-input" v-for="(input, i) in value.inputs" :key="i" :class="{unused : input.lobeTissueId == -1}">
             <span class="label">Input {{i + 1}}</span>
@@ -10,7 +10,7 @@
     <div class="fields">
         <div class="field"><span class="label">Action (verb script id)</span><span class="value">{{value.action}}</span></div>
         <div class="field"><span class="label">Reinforcing drive</span><span class="value">{{value.drive}}</span></div>
-        <div class="field"><span class="label">Reinforcement</span><span class="value">{{value.reinforcement | num}}</span></div>
+        <div class="field"><span class="label">Reinforcement</span><span class="value">{{num(value.reinforcement)}}</span></div>
     </div>
 
     <div class="meter">

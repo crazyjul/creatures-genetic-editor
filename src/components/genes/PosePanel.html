@@ -1,4 +1,4 @@
-<gene-header v-model="value" name="Pose" :notes="notes">
+<gene-header :value="value" name="Pose" :notes="notes">
     <div class="fields">
         <div class="field"><span class="label">Pose number</span><span class="value">{{value.poseNumber}}</span></div>
         <div class="field"><span class="label">Pose string</span><span class="value token">{{value.poseString}}</span></div>
@@ -13,13 +13,14 @@
 
         <div class="pose-editing">
             <div class="pose-parts">
-                <button type="button" class="pose-part" v-for="(part, i) in value.parts" :key="i"
-                    v-if="part.name != 'Spare'"
-                    :class="{unset : part.code == '?' || part.code == 'X' || part.code == '!', selected : i == selectedPart}"
-                    @click="pickPart(i)">
-                    <span class="part-name">{{part.name}}</span>
-                    <span class="part-code">{{part.code}}</span>
-                </button>
+                <template v-for="(part, i) in value.parts" :key="i">
+                    <button type="button" class="pose-part" v-if="part.name != 'Spare'"
+                        :class="{unset : part.code == '?' || part.code == 'X' || part.code == '!', selected : i == selectedPart}"
+                        @click="pickPart(i)">
+                        <span class="part-name">{{part.name}}</span>
+                        <span class="part-code">{{part.code}}</span>
+                    </button>
+                </template>
             </div>
 
             <div class="pose-picker" v-if="selectedPart >= 0">

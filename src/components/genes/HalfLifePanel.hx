@@ -1,7 +1,7 @@
 package components.genes;
 
-import haxevx.vuex.core.NoneT;
-import haxevx.vuex.core.VComponent;
+import haxevx3.NoneT;
+import haxevx3.Component;
 
 import creatures.gene.HalfLifeGene;
 
@@ -13,7 +13,7 @@ typedef HalfLifeBar = {
     var title : String;
 }
 
-class HalfLifePanel extends VComponent<NoneT, Props> {
+class HalfLifePanel extends Component<NoneT, Props> {
     static inline var ChartHeight = 100.0;
     // Decay rates run from 0 to 32, the exponent of the half life.
     static inline var MaxRate = 32.0;

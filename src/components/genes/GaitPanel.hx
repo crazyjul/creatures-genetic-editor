@@ -1,7 +1,7 @@
 package components.genes;
 
-import haxevx.vuex.core.NoneT;
-import haxevx.vuex.core.VComponent;
+import haxevx3.NoneT;
+import haxevx3.Component;
 
 import creatures.gene.GaitGene;
 
@@ -10,7 +10,7 @@ typedef PoseOption = {
     var label : String;
 }
 
-class GaitPanel extends VComponent<NoneT, Props> {
+class GaitPanel extends Component<NoneT, Props> {
     public function new() {
         super();
     }

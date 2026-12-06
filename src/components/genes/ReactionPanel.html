@@ -1,10 +1,10 @@
-<gene-header v-model="value" name="Reaction" :notes="notes">
+<gene-header :value="value" name="Reaction" :notes="notes">
     <div class="reaction">
         <div class="reaction-side">
             <template v-if="value.reactants.length > 0">
-                <template v-for="(term, i) in value.reactants">
-                    <span class="reaction-plus" v-if="i > 0" :key="'rp' + i">+</span>
-                    <span class="reaction-term" :key="'r' + i"><b>{{term.proportion}}&times;</b> {{term.chemical | chem}}</span>
+                <template v-for="(term, i) in value.reactants" :key="'r' + i">
+                    <span class="reaction-plus" v-if="i > 0">+</span>
+                    <span class="reaction-term"><b>{{term.proportion}}&times;</b> {{chem(term.chemical)}}</span>
                 </template>
             </template>
             <span class="reaction-term none" v-else>nothing</span>
@@ -17,9 +17,9 @@
 
         <div class="reaction-side">
             <template v-if="value.products.length > 0">
-                <template v-for="(term, i) in value.products">
-                    <span class="reaction-plus" v-if="i > 0" :key="'pp' + i">+</span>
-                    <span class="reaction-term" :key="'p' + i"><b>{{term.proportion}}&times;</b> {{term.chemical | chem}}</span>
+                <template v-for="(term, i) in value.products" :key="'p' + i">
+                    <span class="reaction-plus" v-if="i > 0">+</span>
+                    <span class="reaction-term"><b>{{term.proportion}}&times;</b> {{chem(term.chemical)}}</span>
                 </template>
             </template>
             <span class="reaction-term none" v-else>nothing</span>
@@ -27,7 +27,7 @@
     </div>
 
     <div class="fields">
-        <div class="field"><span class="label">Speed</span><span class="value">{{value.speed | num}} <span class="muted">(1 is fastest)</span></span></div>
+        <div class="field"><span class="label">Speed</span><span class="value">{{num(value.speed)}} <span class="muted">(1 is fastest)</span></span></div>
         <div class="field"><span class="label">Half life</span><span class="value">{{ticks(value.halfLifeTicks)}} <span class="muted">ticks</span></span></div>
     </div>
     <div class="bar" title="Reaction speed">

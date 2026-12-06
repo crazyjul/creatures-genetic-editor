@@ -1,13 +1,13 @@
 package components;
 
-import haxevx.vuex.core.NoneT;
-import haxevx.vuex.core.VComponent;
+import haxevx3.NoneT;
+import haxevx3.Component;
 
 import creatures.gene.Age;
 import creatures.gene.Gene;
 import creatures.gene.GeneFlag;
 
-class GeneHeader extends VComponent<Data, Props> {
+class GeneHeader extends Component<Data, Props> {
     public function new() {
         super();
         Webpack.require("./GeneHeader.css");

@@ -1,7 +1,7 @@
 package components;
 
-import haxevx.vuex.core.NoneT;
-import haxevx.vuex.core.VComponent;
+import haxevx3.NoneT;
+import haxevx3.Component;
 
 import creatures.gene.PoseGene;
 
@@ -22,7 +22,7 @@ typedef FigurePart = {
  * Draws a pose string as a figure: one box per body part, showing its code. When `interactive` is set,
  * a part can be clicked and `pick` is called with its index in the pose string.
  */
-class PoseFigure extends VComponent<NoneT, Props> {
+class PoseFigure extends Component<NoneT, Props> {
     /** Where each body part sits on the figure, by index in the pose string: x, y, width, height. */
     static var Layout : Map<Int, Array<Float>> = [
         1 => [62, 8, 36, 34],

@@ -5,7 +5,7 @@
             <div class="editor-field" v-for="f in fields" :key="f.name" :class="'kind-' + f.kind">
                 <label class="field-label">{{f.label}}</label>
 
-                <el-checkbox v-if="f.kind == 'bit' || f.kind == 'bool'" :value="current(f)"
+                <el-checkbox v-if="f.kind == 'bit' || f.kind == 'bool'" :model-value="current(f)"
                     @change="commit(f, $event)">{{f.hint || 'Yes'}}</el-checkbox>
 
                 <select v-else-if="f.kind == 'chemical'" class="native-select"
@@ -14,19 +14,19 @@
                         :selected="c.value == current(f)">{{c.label}}</option>
                 </select>
 
-                <el-input v-else-if="f.kind == 'text'" size="small" :value="current(f)" :maxlength="f.length"
+                <el-input v-else-if="f.kind == 'text'" size="small" :model-value="current(f)" :maxlength="f.length"
                     @change="commit(f, $event)"></el-input>
 
                 <el-input-number v-else-if="f.kind == 'float'" size="small" controls-position="right"
-                    :value="current(f)" :min="0" :max="1" :step="0.01" :precision="3"
+                    :model-value="current(f)" :min="0" :max="1" :step="0.01" :precision="3"
                     @change="commit(f, $event)"></el-input-number>
 
                 <el-input-number v-else-if="f.kind == 'sfloat'" size="small" controls-position="right"
-                    :value="current(f)" :min="-1" :max="1" :step="0.01" :precision="3"
+                    :model-value="current(f)" :min="-1" :max="1" :step="0.01" :precision="3"
                     @change="commit(f, $event)"></el-input-number>
 
                 <el-input-number v-else size="small" controls-position="right"
-                    :value="current(f)" :min="f.min" :max="f.max"
+                    :model-value="current(f)" :min="f.min" :max="f.max"
                     @change="commit(f, $event)"></el-input-number>
 
                 <small class="hint" v-if="f.hint && f.kind != 'bit' && f.kind != 'bool'">{{f.hint}}</small>

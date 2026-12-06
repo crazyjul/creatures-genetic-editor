@@ -1,7 +1,7 @@
 package components;
 
-import haxevx.vuex.core.NoneT;
-import haxevx.vuex.core.VComponent;
+import haxevx3.NoneT;
+import haxevx3.Component;
 
 import creatures.gene.Gene;
 import creatures.gene.LobeGene;
@@ -31,7 +31,7 @@ typedef TractLine = {
  * Draws the brain like the original Vat Kit: lobes as coloured rectangles at their genome
  * coordinates (one unit per neuron) and tracts as arrows from their source to their destination lobe.
  */
-class BrainMap extends VComponent<NoneT, Props> {
+class BrainMap extends Component<NoneT, Props> {
     static inline var Scale = 10.0;
     static inline var Padding = 36.0;
     static inline var MinThickness = 14.0;
@@ -43,6 +43,10 @@ class BrainMap extends VComponent<NoneT, Props> {
 
     override public function Components() {
         return [];
+    }
+
+    override function Emits() {
+        return ["toggle"];
     }
 
     override public function Template() {
@@ -167,7 +171,7 @@ class BrainMap extends VComponent<NoneT, Props> {
     }
 
     function toggle(gene : Gene) {
-        this._vEmit('toggle', gene);
+        emit("toggle", gene);
     }
 }
 
