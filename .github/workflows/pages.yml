@@ -33,7 +33,7 @@ jobs:
         run: |
           haxelib install jsprop --always
           haxelib install haxe-loader --always
-          haxelib git haxevx https://github.com/firefalcom/haxevx
+          haxelib git haxevx3 "${{ vars.HAXEVX3_REPO }}"
           haxelib git creatures-genetics-toolbox https://github.com/crazyjul/creatures-genetics-toolbox
 
       - run: npm ci

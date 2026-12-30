@@ -1,7 +1,7 @@
 package components;
 
-import haxevx.vuex.core.NoneT;
-import haxevx.vuex.core.VComponent;
+import haxevx3.NoneT;
+import haxevx3.Component;
 
 import art.CreatureArt;
 
@@ -11,7 +11,7 @@ typedef Choice = {
 }
 
 /** Loads the game's creature art and chooses which creature to draw the poses with. */
-class SkinControls extends VComponent<NoneT, NoneT> {
+class SkinControls extends Component<NoneT, NoneT> {
     public function new() {
         super();
     }

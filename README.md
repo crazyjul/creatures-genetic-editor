@@ -1,7 +1,7 @@
 # gene-editor
 
 Browser-based viewer and editor for Creatures 3 / Docking Station genome files. The UI is written in
-[Haxe](https://haxe.org) (compiled to JS) on top of Vue 2, and built with Vue CLI / webpack.
+[Haxe](https://haxe.org) (compiled to JS) on top of Vue 3 and Element Plus, and built with Vue CLI / webpack.
 
 **Try it online: <https://crazyjul.github.io/creatures-genetic-editor/>**
 
@@ -38,16 +38,13 @@ Open a genome (`.gen`) and, optionally, its genome notes (`.gno`), which give th
 ```
 haxelib install jsprop
 haxelib install haxe-loader
-haxelib install haxevx
 haxelib git creatures-genetics-toolbox https://github.com/crazyjul/creatures-genetics-toolbox
 ```
 
-`haxevx` from haxelib (0.7.2) does not compile on Haxe 4.1+. Use the version with the Haxe 4 fixes
-(<https://github.com/firefalcom/haxevx>, branch `master`) cloned next to this repository instead:
+`haxevx3` turns Haxe classes into Vue 3 components. It is not on haxelib: clone it and point haxelib at the clone:
 
 ```
-git clone https://github.com/firefalcom/haxevx ../haxevx
-haxelib dev haxevx ../haxevx
+haxelib dev haxevx3 <path to haxevx3>
 ```
 
 `creatures-genetics-toolbox` reads and writes the genomes: it provides `Genome`, `Gene`, `GenomeNotes`, etc. It is
@@ -83,8 +80,15 @@ show up as webpack errors. To check the Haxe code alone, run the same command as
 
 `.github/workflows/pages.yml` builds the app and deploys `dist` on every push to `master`. Once, in the repository
 settings, set **Pages > Source** to **GitHub Actions**. The workflow installs Haxe 4.3.7 and the Haxe libraries
-(`haxevx` and `creatures-genetics-toolbox` from their GitHub repositories, so push toolbox changes first). The build
+(`haxevx3` and `creatures-genetics-toolbox` from their GitHub repositories, so push their changes first; the
+address of the `haxevx3` repository is read from the `HAXEVX3_REPO` repository variable). The build
 uses relative asset paths, so the site works under `https://<user>.github.io/<repository>/`.
+
+## How it fits Vue 3
+
+Each component is a Haxe class extending `haxevx3.Component`, with its template in an `.html` file. The genome, its
+genes and the notes are marked raw (`Vue.markRaw`) so that Vue never wraps them in proxies: genes are compared by
+identity, and a changed gene is replaced rather than watched.
 
 ## Layout
 
@@ -101,11 +105,11 @@ the app makes the change, records the undo step if the bytes really changed, reb
 puts it in the lists in place of the old one. A new gene object is what makes Vue refresh everything that shows it
 (list, cards, brain map, compare, chemicals).
 
-The notes and the genome's byte buffers are frozen so that Vue does not wrap them: they are large and read on every
-render. Anything that depends on them must therefore refresh by replacing gene objects, as above.
+The genome is not reactive. What lists its genes depends on an edit counter, and anything that shows a gene
+refreshes because the gene object is replaced, as above.
 
 ## Known issues
 
 - The Creatures 4 genes (pattern, color, belly, eyes, special) are not decoded.
 - The Vue CLI plugins are kept at `~5.0.8` to match `@vue/cli-service`.
-- Webpack warns about the ~800 KiB vendor bundle (Element UI); the build still succeeds.
+- Webpack warns about the large vendor bundle (Vue with its compiler, and Element Plus); the build still succeeds.

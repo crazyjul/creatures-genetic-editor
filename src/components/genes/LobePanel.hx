@@ -1,11 +1,11 @@
 package components.genes;
 
-import haxevx.vuex.core.NoneT;
-import haxevx.vuex.core.VComponent;
+import haxevx3.NoneT;
+import haxevx3.Component;
 
 import creatures.gene.LobeGene;
 
-class LobePanel extends VComponent<NoneT, Props> {
+class LobePanel extends Component<NoneT, Props> {
     public function new() {
         super();
     }

@@ -18,18 +18,7 @@ class GenomeContext {
     static var variants = new Map<String, Int>();
     static var current : Genome;
     /** Counts the updates. It is reactive, so a template that reads poses refreshes when a pose is edited. */
-    static var _state : { var version : Int; };
-
-    /** Created on first use: Vue is only a global once the app has started. */
-    static var state(get, never) : { var version : Int; };
-
-    static function get_state() : { var version : Int; } {
-        if(_state == null) {
-            _state = js.Syntax.code("Vue.observable({ version: 0 })");
-        }
-
-        return _state;
-    }
+    static var state : { var version : Int; } = haxevx3.Vue.reactive({ version : 0 });
 
     /**
      * Set by the app. A panel that wants to change a gene calls edit() with the change instead of making it

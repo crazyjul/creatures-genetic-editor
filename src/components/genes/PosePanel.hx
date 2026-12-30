@@ -1,6 +1,6 @@
 package components.genes;
 
-import haxevx.vuex.core.VComponent;
+import haxevx3.Component;
 
 import creatures.gene.PoseGene;
 
@@ -14,7 +14,7 @@ typedef CodeChoice = {
     var hint : String;
 }
 
-class PosePanel extends VComponent<Data, Props> {
+class PosePanel extends Component<Data, Props> {
     static var Codes : Array<CodeChoice> = [
         { code : "0", hint : "Pose 0" }, { code : "1", hint : "Pose 1" }, { code : "2", hint : "Pose 2" },
         { code : "3", hint : "Pose 3" }, { code : "4", hint : "Pose 4" }, { code : "5", hint : "Pose 5" },

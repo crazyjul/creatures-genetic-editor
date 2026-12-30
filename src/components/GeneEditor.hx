@@ -1,7 +1,7 @@
 package components;
 
-import haxevx.vuex.core.NoneT;
-import haxevx.vuex.core.VComponent;
+import haxevx3.NoneT;
+import haxevx3.Component;
 
 import creatures.Chemicals;
 import creatures.gene.Gene;
@@ -16,7 +16,7 @@ typedef ChemicalOption = {
  * Edits any gene: a form built from the gene's own list of fields, and its raw bytes for the values
  * that have no field of their own. Every change goes through GenomeContext.edit, so it is undoable.
  */
-class GeneEditor extends VComponent<NoneT, Props> {
+class GeneEditor extends Component<NoneT, Props> {
     static var chemicalOptions : Array<ChemicalOption>;
 
     public function new() {

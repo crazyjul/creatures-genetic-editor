@@ -1,6 +1,6 @@
 package components;
 
-import haxevx.vuex.core.VComponent;
+import haxevx3.Component;
 
 import creatures.gene.Gene;
 
@@ -19,7 +19,7 @@ typedef CompareData = {
  * The selected genes side by side: one column per gene, one row per field. Fields are discovered from the
  * genes themselves, so every gene kind is covered; a gene without a field shows a dash.
  */
-class CompareView extends VComponent<CompareData, Props> {
+class CompareView extends Component<CompareData, Props> {
     // Shown first, in this order.
     static var HeaderFields = ["id", "generation", "age", "sex", "mutability", "variant"];
 

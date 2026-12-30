@@ -1,11 +1,11 @@
 package components.genes;
 
-import haxevx.vuex.core.NoneT;
-import haxevx.vuex.core.VComponent;
+import haxevx3.NoneT;
+import haxevx3.Component;
 
 import creatures.gene.Gene;
 
-class EmitterPanel extends VComponent<NoneT, Props> {
+class EmitterPanel extends Component<NoneT, Props> {
     public function new() {
         super();
     }

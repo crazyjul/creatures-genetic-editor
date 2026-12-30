@@ -1,9 +1,8 @@
 -cp src
--lib haxevx
+-lib haxevx3
 -lib haxe-loader
 -lib jsprop
 -js public/script/app.js
--D vue_global
 -main Main
 
 -lib creatures-genetics-toolbox

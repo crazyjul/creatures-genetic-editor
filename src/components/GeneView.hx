@@ -1,11 +1,11 @@
 package components;
 
-import haxevx.vuex.core.NoneT;
-import haxevx.vuex.core.VComponent;
+import haxevx3.NoneT;
+import haxevx3.Component;
 
 import creatures.gene.Gene;
 
-class GeneView extends VComponent<NoneT, Props> {
+class GeneView extends Component<NoneT, Props> {
     public function new() {
         super();
         Webpack.require("./GeneView.css");

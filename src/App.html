@@ -30,8 +30,8 @@
 			<div class="file-chip" v-if="genomeNotes" title="Genome notes file">
 				<span>Notes</span><strong>{{gnoFile ? gnoFile.name : ''}}</strong>
 			</div>
-			<file-select v-else v-model="gnoFile" compact label="Load notes (.gno)"></file-select>
-			<file-select v-model="file" compact label="Open another genome"></file-select>
+			<file-select v-else v-model:value="gnoFile" compact label="Load notes (.gno)"></file-select>
+			<file-select v-model:value="file" compact label="Open another genome"></file-select>
 		</template>
 	<button type="button" class="icon-btn" @click="toggleTheme()"
 			:title="theme == 'dark' ? 'Switch to the light theme' : 'Switch to the dark theme'"
@@ -63,8 +63,10 @@
 					</div>
 			</div>
 			<div class="toolbar">
-				<el-input v-model="search" size="small" clearable prefix-icon="el-icon-search"
-					placeholder="Search by description, id or #"></el-input>
+				<el-input v-model="search" size="small" clearable
+					placeholder="Search by description, id or #">
+					<template #prefix><span class="search-glyph">&#128269;</span></template>
+				</el-input>
 				<div class="chips">
 					<button type="button" v-for="kind in kindChips" :key="kind.type" class="chip"
 						:class="{active : kindFilter == kind.type}" @click="kindFilter = kind.type">
@@ -106,8 +108,8 @@
 						</tr>
 					</thead>
 					<tbody>
-						<template v-for="item in items">
-							<tr v-if="item.isGroup" :key="item.key" class="group-row" :class="{closed : !item.open}"
+						<template v-for="item in items" :key="item.key">
+							<tr v-if="item.isGroup" class="group-row" :class="{closed : !item.open}"
 								@click="toggleGroup(item.groupKey)">
 								<td colspan="7">
 									<span class="chevron">{{item.open ? '&#9662;' : '&#9656;'}}</span>
@@ -115,7 +117,7 @@
 									<span class="group-count">{{item.count}}</span>
 								</td>
 							</tr>
-							<tr v-else :key="item.key" :data-key="item.key" @click="selectRow(item)"
+							<tr v-else :data-key="item.key" @click="selectRow(item)"
 								:class="['kind-' + item.gene.type, {selected : isSelected(item.gene), cursor : item.key == cursorKey}]">
 								<td class="muted">{{item.index}}<i class="mod-dot" v-if="isModified(item.index)" title="Modified"></i></td>
 								<td class="description" :title="describe(item.gene)"><span class="dot"></span>{{describe(item.gene)}}</td>
@@ -123,7 +125,7 @@
 								<td>{{item.gene.generation}}</td>
 								<td>{{item.gene.age}}</td>
 								<td>{{item.gene.sex}}</td>
-								<td class="muted">{{item.gene.mutability | to_string}}</td>
+								<td class="muted">{{to_string(item.gene.mutability)}}</td>
 							</tr>
 						</template>
 					</tbody>
@@ -141,8 +143,10 @@
 				<el-checkbox v-model="usedOnly">Only chemicals genes use</el-checkbox>
 			</div>
 			<div class="toolbar">
-				<el-input v-model="chemicalSearch" size="small" clearable prefix-icon="el-icon-search"
-					placeholder="Search by name or number"></el-input>
+				<el-input v-model="chemicalSearch" size="small" clearable
+					placeholder="Search by name or number">
+					<template #prefix><span class="search-glyph">&#128269;</span></template>
+				</el-input>
 			</div>
 			<div class="pane-body">
 				<table class="genome-table chemical-table" v-if="chemicalRows.length > 0">
@@ -196,7 +200,7 @@
 					<compare-view v-if="compare && selectedGenes.length > 1" :genes="selectedGenes"
 						:labels="selectedLabels"></compare-view>
 					<div class="details" v-else-if="selectedGenes.length > 0">
-					<gene-view v-model="selectedGenes" :notes="genomeNotes"/>
+					<gene-view :value="selectedGenes" :notes="genomeNotes"/>
 				</div>
 				<div class="empty" v-else>
 					<div class="emoji">&#128073;</div>
@@ -211,7 +215,7 @@
 		<div class="start-card">
 			<h1>Open a genome</h1>
 			<p>Browse and edit the genes of a Creatures 3 / Docking Station genome file.</p>
-			<file-select v-model="file" label="Choose a genome file" hint="or drop it here"></file-select>
+			<file-select v-model:value="file" label="Choose a genome file" hint="or drop it here"></file-select>
 			<div class="error-banner" v-if="genome != null">
 				<strong>{{file ? file.name : 'This file'}}</strong> is not a valid genome (no <code>dna3</code> header found).
 			</div>

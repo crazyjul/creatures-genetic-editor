@@ -1,10 +1,9 @@
 package components;
 
-import haxevx.vuex.core.NoneT;
-import haxevx.vuex.core.VComponent;
-import haxevx.vuex.native.Vue.VcPropSetting;
+import haxevx3.NoneT;
+import haxevx3.Component;
 
-class FileSelect extends VComponent<Data, Props> {
+class FileSelect extends Component<Data, Props> {
     public function new() {
         super();
         Webpack.require("./FileSelect.css");
@@ -12,6 +11,10 @@ class FileSelect extends VComponent<Data, Props> {
 
     override public function Components() {
         return [];
+    }
+
+    override function Emits() {
+        return ["update:value"];
     }
 
     override public function Data() : Data {
@@ -23,11 +26,11 @@ class FileSelect extends VComponent<Data, Props> {
     }
 
     function handleFileChange(e) {
-        // Whenever the file changes, emit the 'input' event with the file data.
+        // Whenever the file changes, send it as the new value (for v-model:value).
         var file = e.target.files[0];
 
         if(file != null) {
-            this._vEmit('input', file);
+            emit("update:value", file);
         }
 
         // Allow picking the same file again
@@ -39,17 +42,8 @@ class FileSelect extends VComponent<Data, Props> {
         var file = e.dataTransfer.files[0];
 
         if(file != null) {
-            this._vEmit('input', file);
+            emit("update:value", file);
         }
-    }
-
-    override function GetDefaultPropSettings():Dynamic<VcPropSetting> {
-        return {
-            value:{type:js.html.File},
-            label:{type:String, required:false},
-            hint:{type:String, required:false},
-            compact:{type:Bool, required:false}
-        };
     }
 }
 

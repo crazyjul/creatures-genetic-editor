@@ -47,22 +47,14 @@ class CreatureArt {
     static var sheets = new Map<String, C16>();
     static var attachments = new Map<String, Array<Array<Int>>>();
     static var requested = new Map<String, Bool>();
-    static var _store : ArtStore;
     static var nameFilter = ~/^[a-n][0-9][0-9][a-z]\.(c16|att)$/i;
 
     /** The parts, in the order of the pose string (after its direction): head, body, left leg, right leg... */
     static inline var PartCount = 14;
 
-    public static var store(get, never) : ArtStore;
-
-    /** Created on first use: Vue is only a global once the app has started. */
-    static function get_store() : ArtStore {
-        if(_store == null) {
-            _store = js.Syntax.code("Vue.observable({ version: 0, fileCount: 0, loading: 0, genus: 0, sex: 1, age: 4, direction: 0, expression: 0, eyesClosed: false })");
-        }
-
-        return _store;
-    }
+    public static var store(default, never) : ArtStore = haxevx3.Vue.reactive({
+        version : 0, fileCount : 0, loading : 0, genus : 0, sex : 1, age : 4, direction : 0, expression : 0, eyesClosed : false
+    });
 
     public static var hasArt(get, never) : Bool;
 
@@ -162,7 +154,7 @@ class CreatureArt {
     }
 
     static function readFile(file : js.html.File, done : js.lib.ArrayBuffer -> Void) : Void {
-        var token = _store;
+        var token = store;
         token.loading++;
 
         var promise : js.lib.Promise<js.lib.ArrayBuffer> = js.Syntax.code("{0}.arrayBuffer()", file);

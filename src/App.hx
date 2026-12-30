@@ -1,12 +1,13 @@
-import haxevx.vuex.core.NoneT;
-import haxevx.vuex.core.VComponent;
+import haxevx3.NoneT;
+import haxevx3.Component;
+import haxevx3.Vue;
 
 import creatures.gene.Gene;
 import creatures.gene.LobeGene;
 import creatures.gene.TractGene;
 import components.GeneView;
 
-class App extends VComponent<AppData, NoneT> {
+class App extends Component<AppData, NoneT> {
 
     public function new() {
         super();
@@ -109,7 +110,6 @@ class App extends VComponent<AppData, NoneT> {
         }
 
         var before = genome.toBytes();
-        freeze(before);
 
         change();
 
@@ -132,23 +132,18 @@ class App extends VComponent<AppData, NoneT> {
         afterEdit();
     }
 
-    /** Rebuilds the gene at this position and puts it in place of the old object everywhere it is held. */
+    /**
+     * Rebuilds the gene at this position from the genome's bytes (the genome puts it in its list) and replaces
+     * the old object in the selection. What lists the genes refreshes when afterEdit() counts the change.
+     */
     function swapGene(index : Int) : Void {
-        var old = genes[index];
-        var fresh = genome.refresh(index);
-
-        // splice, because Vue only notices changes made through the array's own methods
-        replaceIn(genes, index, fresh);
-
+        var old = genome.genes[index];
+        var fresh = Vue.markRaw(genome.refresh(index));
         var selected = selectedGenes.indexOf(old);
 
         if(selected != -1) {
-            replaceIn(selectedGenes, selected, fresh);
+            selectedGenes[selected] = fresh;
         }
-    }
-
-    static function replaceIn(list : Array<Gene>, position : Int, gene : Gene) : Void {
-        js.Syntax.code("{0}.splice({1}, 1, {2})", list, position, gene);
     }
 
     function afterEdit() : Void {
@@ -413,11 +408,13 @@ class App extends VComponent<AppData, NoneT> {
     var genes(get, never):Array<Gene>;
 
     function get_genes() : Array<Gene> {
-        if(genome == null) {
+        // The genome is not reactive: editVersion says that its genes changed, and the copy is what makes
+        // everything that depends on this list work itself out again.
+        if(genome == null || editVersion < 0) {
             return [];
         }
 
-        return genome.genes;
+        return genome.genes.copy();
     }
 
     var chemicalUsage(get, never):Map<Int, Array<creatures.ChemicalUsage.ChemicalUse>>;
@@ -769,11 +766,6 @@ class App extends VComponent<AppData, NoneT> {
         return selectedGenes.indexOf(item) != -1;
     }
 
-    /** Stops Vue from making the object reactive. Only the object itself is frozen, not what it refers to. */
-    static function freeze(thing : Dynamic) : Void {
-        js.Syntax.code("Object.freeze({0})", thing);
-    }
-
     @:watch(file) function fileChanged(newValue:js.html.File, oldValue:js.html.File):Void {
         if(ignoreFileChange) {
             // This is the change made below to put the old file back.
@@ -808,12 +800,15 @@ class App extends VComponent<AppData, NoneT> {
             editVersion++;
             view = "genes";
 
-            // The bytes change, but not in a way Vue could follow (it only sees properties being assigned);
-            // the app refreshes by replacing gene objects instead. Freezing keeps Vue from wrapping them.
-            freeze(bytes);
+            // Vue must not wrap the genome or its genes in proxies: genes are compared by identity, and a gene
+            // that changes is replaced (see swapGene) rather than watched.
             var loaded = new creatures.Genome(bytes);
-            freeze(untyped loaded._original);
-            genome = loaded;
+
+            for(gene in loaded.genes) {
+                Vue.markRaw(gene);
+            }
+
+            genome = Vue.markRaw(loaded);
             components.GenomeContext.update(genome, genomeNotes);
         }
         reader.onerror = function(event) {
@@ -836,8 +831,7 @@ class App extends VComponent<AppData, NoneT> {
 
             // Notes never change after loading, and lookups happen for every row of every render, so Vue
             // must not wrap the 1800 notes and the tree that indexes them.
-            freeze(loaded);
-            genomeNotes = loaded;
+            genomeNotes = Vue.markRaw(loaded);
             components.GenomeContext.update(genome, genomeNotes);
         }
         reader.onerror = function(event) {
